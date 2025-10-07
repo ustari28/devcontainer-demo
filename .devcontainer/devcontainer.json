@@ -1,0 +1,30 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/java
+{
+	"name": "App Test",
+	"remoteUser": "spring",
+	"build": {
+		"context": "..",
+		"dockerfile": "Dockerfile"
+	},
+	"mounts": [
+		"source=/Users/${localEnv:USER}/.m2,target=/home/spring/.m2,type=bind,consistency=cached"
+	],
+	"remoteEnv": {
+		"MAVEN_CONFIG": "/home/spring/.m2"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"vscjava.vscode-java-pack",
+				"pivotal.vscode-spring-boot",
+				"redhat.fabric8-analytics",
+				"vscjava.vscode-maven",
+				"esbenp.prettier-vscode",
+				"dbaeumer.vscode-eslint"
+			]
+		}
+	},
+	"forwardPorts": [8080],
+	"postCreateCommand": "mvn clean install -U -DskipTests=true -B"
+}
